@@ -10,6 +10,7 @@ import {
 } from "~/store"
 import { ObjType, PResp } from "~/types"
 import {
+  encodePath,
   ext,
   handleResp,
   notify,
@@ -82,26 +83,24 @@ const Preview = () => {
     }
     return list
   })
+  // 文件名作为单个路径段编码：名字里的 # 会被当成 URL fragment、? 被当成查询串，
+  // 不编码会跳到错误路径（如「a#b.mp4」变成「/dir/a」）。
+  const videoHref = (name: string) =>
+    pathJoin(pathDir(location.pathname), encodePath(name)) +
+    "?auto_fullscreen=" +
+    player.fullscreen
   const next_video = () => {
     const list = videos()
     const index = list.findIndex((f) => f.name === objStore.obj.name)
     if (index >= 0 && index < list.length - 1) {
-      navigate(
-        pathJoin(pathDir(location.pathname), list[index + 1].name) +
-          "?auto_fullscreen=" +
-          player.fullscreen,
-      )
+      navigate(videoHref(list[index + 1].name))
     }
   }
   const previous_video = () => {
     const list = videos()
     const index = list.findIndex((f) => f.name === objStore.obj.name)
     if (index > 0) {
-      navigate(
-        pathJoin(pathDir(location.pathname), list[index - 1].name) +
-          "?auto_fullscreen=" +
-          player.fullscreen,
-      )
+      navigate(videoHref(list[index - 1].name))
     }
   }
   let player: Artplayer

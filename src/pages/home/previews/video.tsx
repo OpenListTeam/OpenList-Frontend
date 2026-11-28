@@ -3,7 +3,7 @@ import { createMemo, createSignal, onCleanup, onMount } from "solid-js"
 import { useRouter, useLink } from "~/hooks"
 import { getMainColor, getSettingBool, objStore, ObjStore } from "~/store"
 import { ObjType } from "~/types"
-import { ext, notify, pathDir, pathJoin } from "~/utils"
+import { encodePath, ext, notify, pathDir, pathJoin } from "~/utils"
 import Artplayer, { type Option, type Setting, type Events } from "artplayer"
 import artplayerPluginDanmuku from "artplayer-plugin-danmuku"
 import { type Option as DanmukuOption } from "artplayer-plugin-danmuku"
@@ -99,8 +99,12 @@ const Preview = () => {
       return
     }
     const fullscreen = wasFullscreen()
+    // 文件名作为单个路径段编码：名字里的 # 会被当成 URL fragment、? 被当成查询串，
+    // 不编码会跳到错误路径（如「a#b.mp4」变成「/dir/a」）。
     const url =
-      pathJoin(pathDir(pathname()), target) + "?auto_fullscreen=" + fullscreen
+      pathJoin(pathDir(pathname()), encodePath(target)) +
+      "?auto_fullscreen=" +
+      fullscreen
     // 先主动退出全屏，避免全屏元素被路由卸载时浏览器强制退出导致的时序错乱
     if (document.fullscreenElement) {
       document
