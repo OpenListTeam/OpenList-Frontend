@@ -89,6 +89,13 @@ export const initialLocalSettings = [
     type: "select",
     options: ["none", "visible"],
   },
+  {
+    // 首页预览的置顶小窗（Document PiP）宽度，高度按视频比例自动计算。
+    // 默认 160，16:9 视频即 160×90。
+    key: "pip_window_width",
+    default: "160",
+    type: "number",
+  },
 ]
 export type LocalSetting = (typeof initialLocalSettings)[number]
 for (const setting of initialLocalSettings) {

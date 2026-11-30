@@ -13,6 +13,7 @@ import Hls from "hls.js"
 import { currentLang } from "~/app/i18n"
 import { AutoHeightPlugin, VideoBox } from "./video_box"
 import { FloatingPlayer } from "./floating_player"
+import { DocumentPipPlayer } from "./document_pip"
 import { ArtPlayerIconsSubtitle } from "~/components/icons"
 import { useNavigate } from "@solidjs/router"
 import "./artplayer.css"
@@ -134,6 +135,7 @@ const Preview = () => {
   let flvPlayer: mpegts.Player
   let hlsPlayer: Hls
   let floatingPlayer: FloatingPlayer
+  let documentPip: DocumentPipPlayer
   // 转码返回的轨道信息（多音轨/多视频轨/内嵌字幕），用于生成切换菜单
   let transcodeTracks: TranscodePlayResult | undefined
   let transcodeMenusApplied = false
@@ -156,7 +158,14 @@ const Preview = () => {
       btn.style.opacity = on ? "1" : "0.7"
     }
   }
-  const toggleFloat = () => {
+  const toggleFloat = async () => {
+    // 优先使用系统级置顶小窗（Document PiP）；不支持时回退到自定义浮窗。
+    if (documentPip && DocumentPipPlayer.supported()) {
+      const on = await documentPip.toggle()
+      applyFloatUI(on)
+      notify.info(on ? t("home.preview.pip_on") : t("home.preview.pip_off"))
+      return
+    }
     if (!floatingPlayer) return
     floatingPlayer.toggle()
     applyFloatUI(floatingPlayer.enabled)
@@ -990,6 +999,9 @@ const Preview = () => {
     floatingPlayer = new FloatingPlayer(player, (enabled) => {
       applyFloatUI(enabled)
     })
+    documentPip = new DocumentPipPlayer(player, (enabled) => {
+      applyFloatUI(enabled)
+    })
     // 若持久化状态为浮窗，启动后同步按钮图标
     player.once("ready", () => applyFloatUI(floatingPlayer.enabled))
     // 应用持久化的循环状态到原生 video.loop
@@ -1142,6 +1154,7 @@ const Preview = () => {
       document.exitFullscreen().catch(() => {})
     }
     floatingPlayer?.destroy()
+    documentPip?.close()
     // 先销毁播放器（会处理 video.src），再销毁自定义类型播放器
     player?.destroy()
     flvPlayer?.destroy()

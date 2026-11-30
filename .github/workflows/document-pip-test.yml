@@ -1,0 +1,59 @@
+name: Document PiP Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-check:
+    name: Build & Check (ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - uses: pnpm/action-setup@v4
+        name: Install pnpm
+        with:
+          run_install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript type check
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Check Document PiP wiring
+        run: |
+          set -euo pipefail
+          echo "== setting item =="
+          grep -q 'key: "pip_window_width"' src/store/local_settings.ts
+          echo "== document pip module =="
+          grep -q 'documentPictureInPicture.requestWindow' src/pages/home/previews/document_pip.ts
+          grep -q 'width,' src/pages/home/previews/document_pip.ts
+          grep -q 'height' src/pages/home/previews/document_pip.ts
+          echo "== wired into home previews only =="
+          grep -q 'DocumentPipPlayer' src/pages/home/previews/video.tsx
+          grep -q 'DocumentPipPlayer' src/pages/home/previews/aliyun_video.tsx
+          if grep -rq 'DocumentPipPlayer' src/pages/media/; then
+            echo "FAIL: DocumentPipPlayer must not appear in media library" >&2
+            exit 1
+          fi
+          echo "== i18n keys =="
+          for f in src/lang/zh-CN/home.json src/lang/en/home.json; do
+            grep -q '"pip_window_width"' "$f"
+            grep -q '"pip_on"' "$f"
+            grep -q '"pip_off"' "$f"
+          done
+          echo "ALL CHECKS PASS"

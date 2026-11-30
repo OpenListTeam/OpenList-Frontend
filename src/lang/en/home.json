@@ -72,6 +72,8 @@
     "float_window": "Float window",
     "float_on": "Floating window enabled (drag / resize supported)",
     "float_off": "Player restored",
+    "pip_on": "Always-on-top mini player enabled (system Picture-in-Picture)",
+    "pip_off": "Always-on-top mini player closed",
     "loop": "Loop playback",
     "loop_on": "Loop playback enabled",
     "loop_off": "Loop playback disabled",
@@ -293,6 +295,7 @@
       "none": "None",
       "visible": "Visible"
     },
+    "pip_window_width": "Always-on-top mini player width (height follows video aspect ratio)",
     "show_count_msg": "Show file count message",
     "show_count_msg_options": {
       "none": "None",

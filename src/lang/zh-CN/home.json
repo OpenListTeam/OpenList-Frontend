@@ -72,6 +72,8 @@
     "float_window": "浮窗",
     "float_on": "已切换到浮窗（可拖动/缩放）",
     "float_off": "已还原播放器",
+    "pip_on": "已切换到置顶小窗（系统级画中画）",
+    "pip_off": "已关闭置顶小窗",
     "loop": "循环播放",
     "loop_on": "循环播放已开启",
     "loop_off": "循环播放已关闭",
@@ -293,6 +295,7 @@
       "none": "隐藏",
       "visible": "显示"
     },
+    "pip_window_width": "置顶小窗宽度（按视频比例算高度）",
     "show_count_msg": "显示文件计数信息",
     "show_count_msg_options": {
       "none": "隐藏",

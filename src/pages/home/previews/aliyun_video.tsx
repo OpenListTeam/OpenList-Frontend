@@ -30,6 +30,7 @@ import Hls from "hls.js"
 import { currentLang } from "~/app/i18n"
 import { AutoHeightPlugin, VideoBox } from "./video_box"
 import { FloatingPlayer } from "./floating_player"
+import { DocumentPipPlayer } from "./document_pip"
 import { ArtPlayerIconsSubtitle } from "~/components/icons"
 import { useNavigate } from "@solidjs/router"
 import { TiWarning } from "solid-icons/ti"
@@ -105,6 +106,7 @@ const Preview = () => {
   }
   let player: Artplayer
   let floatingPlayer: FloatingPlayer
+  let documentPip: DocumentPipPlayer
 
   const FLOAT_ON_ICON =
     '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><rect x="3" y="4" width="18" height="14" rx="2"></rect><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"></rect></svg>'
@@ -118,7 +120,14 @@ const Preview = () => {
       btn.style.opacity = on ? "1" : "0.7"
     }
   }
-  const toggleFloat = () => {
+  const toggleFloat = async () => {
+    // 优先系统级置顶小窗；不支持时回退自定义浮窗
+    if (documentPip && DocumentPipPlayer.supported()) {
+      const on = await documentPip.toggle()
+      applyFloatUI(on)
+      notify.info(on ? t("home.preview.pip_on") : t("home.preview.pip_off"))
+      return
+    }
     if (!floatingPlayer) return
     floatingPlayer.toggle()
     applyFloatUI(floatingPlayer.enabled)
@@ -490,6 +499,9 @@ const Preview = () => {
       floatingPlayer = new FloatingPlayer(player, (enabled) => {
         applyFloatUI(enabled)
       })
+      documentPip = new DocumentPipPlayer(player, (enabled) => {
+        applyFloatUI(enabled)
+      })
       player.once("ready", () => applyFloatUI(floatingPlayer.enabled))
       // 官方修复：旧 switch 写法 true 会穿透到 false 导致自动全屏失效
       const auto_fullscreen = searchParams["auto_fullscreen"] === "true"
@@ -577,6 +589,7 @@ const Preview = () => {
     setShouldKeepState(false)
     closeEpisodePanel()
     floatingPlayer?.destroy()
+    documentPip?.close()
     if (player) {
       player.fullscreenWeb = false
       player.fullscreen = false
