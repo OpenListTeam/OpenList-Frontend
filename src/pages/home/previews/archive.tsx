@@ -63,6 +63,7 @@ import { useSelectWithMouse } from "~/pages/home/folder/helper"
 import { getIconByObj } from "~/utils/icon"
 import createMutex from "~/utils/mutex"
 import { Item, Menu, useContextMenu } from "solid-contextmenu"
+import { ImageUrlCache, runWhenIdle } from "~/utils/image_url_cache"
 import { TbCopy, TbLink } from "solid-icons/tb"
 import { AiOutlineCloudDownload } from "solid-icons/ai"
 import { Operations } from "~/pages/home/toolbar/operations"
@@ -451,6 +452,34 @@ const Preview = () => {
   }
   const originalRawUrl = objStore.raw_url
 
+  // URLs already warmed into the browser cache. Bounded so a long browsing session cannot grow without limit. The
+  // warmed <img> keeps the decoded bytes in the browser cache, so flipping back to a visited image needs no /ae request.
+  const warmedUrls = new ImageUrlCache<string>({ maxEntries: 40 })
+  let cancelPrefetch: (() => void) | undefined
+
+  const urlFor = (f: ArchiveObj): string =>
+    warmedUrls.get(f.path ?? f.name) ?? rawLink(f)
+
+  /** Warm the immediate neighbours during idle time; the visible image is never delayed. */
+  const prefetchNeighbours = (name: string) => {
+    cancelPrefetch?.()
+    const list = files()
+    const i = list.findIndex((f) => f.name === name)
+    if (i < 0) return
+    cancelPrefetch = runWhenIdle(() => {
+      for (const j of [i - 1, i + 1]) {
+        const f = list[j]
+        if (!f) continue
+        const key = f.path ?? f.name
+        if (warmedUrls.has(key)) continue
+        const url = rawLink(f)
+        warmedUrls.set(key, url)
+        const img = new Image()
+        img.src = url // fetch + decode into the browser cache; no DOM insertion
+      }
+    })
+  }
+
   const changeFile = (name: string) => {
     batch(() => {
       if (name === "") {
@@ -458,14 +487,17 @@ const Preview = () => {
         ObjStore.setObj(originalObj)
         ObjStore.setRawUrl(originalRawUrl)
         setSelectedFile("")
+        cancelPrefetch?.()
       } else {
         // Set new
         const file = files().find((f) => f.name === name)
         if (file) {
-          const innerUrl = rawLink(file)
+          const innerUrl = urlFor(file)
+          warmedUrls.set(file.path ?? file.name, innerUrl)
           ObjStore.setObj(file)
           ObjStore.setRawUrl(innerUrl)
           setSelectedFile(name)
+          prefetchNeighbours(name)
         }
       }
     })
@@ -475,6 +507,8 @@ const Preview = () => {
     // Restore original values
     ObjStore.setObj(originalObj)
     ObjStore.setRawUrl(originalRawUrl)
+    cancelPrefetch?.()
+    warmedUrls.clear()
   })
 
   createEffect(() => {
@@ -546,8 +580,8 @@ const Preview = () => {
                   <For each={sortedObjs()}>
                     {(obj, i) => {
                       const objWithInner = buildObjWithInner(obj)
-                      // Use rawLink to construct the URL for the object
-                      let url = !obj.is_dir ? rawLink(objWithInner) : undefined
+                      // Reuse an already-warmed URL when available (the browser then serves it from cache).
+                      let url = !obj.is_dir ? urlFor(objWithInner) : undefined
                       let innerPath = buildInnerUrl(obj.name)
                       return (
                         <ListItem
