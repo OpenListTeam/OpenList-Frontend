@@ -1,6 +1,13 @@
-import { shouldKeepState, ObjStore, objStore, State } from "~/store/obj"
+import {
+  loadSortState,
+  shouldKeepState,
+  ObjStore,
+  objStore,
+  sortObjs,
+  State,
+} from "~/store/obj"
 import { getGlobalPage, setGlobalPage } from "~/hooks"
-import { encodePath } from "~/utils"
+import { encodePath, pathDir } from "~/utils"
 
 interface History {
   obj: object
@@ -47,6 +54,13 @@ export const recoverHistory = async (path: string, page?: number) => {
   shouldKeepState() || ObjStore.setState(State.Initial)
   await waitForNextFrame()
   ObjStore.set(JSON.parse(JSON.stringify(history.obj)))
+  // A cached listing may have been recorded with a different sort order, so
+  // restore it using the directory's current sort preference.
+  const sortDir = objStore.state === State.File ? pathDir(path) : path
+  const savedSort = loadSortState(sortDir)
+  if (savedSort) {
+    sortObjs(savedSort.orderBy, savedSort.reverse)
+  }
   await waitForNextFrame()
   window.scroll({ top: history.scroll })
 }
