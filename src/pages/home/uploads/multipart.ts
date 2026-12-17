@@ -243,6 +243,11 @@ export const MultipartUpload: Upload = async (
         if (st?.code === 200 && st.data.state.startsWith("failed")) {
           throw new Error(st.data.error || `upload failed (${st.data.state})`)
         }
+        // the sign-in is no longer valid or the user may no longer upload:
+        // sending the chunk again cannot change that
+        if (st?.code === 401 || st?.code === 403) {
+          throw new Error(st.message)
+        }
       }
       flowRetries++
       if (flowRetries > MAX_FLOW_RETRIES) {
