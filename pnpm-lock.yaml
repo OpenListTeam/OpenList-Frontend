@@ -220,7 +220,7 @@ importers:
         specifier: ^11.0.5
         version: 11.0.5
       vite:
-        specifier: ^8.3.5
+        specifier: ^8.3.7
         version: 8.3.7(@types/node@24.19.2)(terser@5.48.0)(yaml@2.9.1)
       vite-plugin-dynamic-base:
         specifier: ^1.4.1
