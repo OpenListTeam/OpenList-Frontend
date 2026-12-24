@@ -99,8 +99,8 @@ importers:
         specifier: ^0.19.1
         version: 0.19.1
       libheif-js:
-        specifier: ^1.23.5
-        version: 1.23.5
+        specifier: ^1.23.7
+        version: 1.23.7
       lightgallery:
         specifier: ^2.9.0
         version: 2.9.0
@@ -2672,8 +2672,8 @@ packages:
   layout-base@2.0.1:
     resolution: {integrity: sha512-dp3s92+uNI1hWIpPGH3jK2kxE2lMjdXdr+DH8ynZHpd6PUlH6x6cbuXnoMmiNumznqaNO31xu9e79F0uuZ0JFg==}
 
-  libheif-js@1.23.5:
-    resolution: {integrity: sha512-umXZPthnWZtF3iG/5mQG+AZ2V6i0UeYpo3z2CkggTEgL8dKmIIwJT6TDuAMuabXa1yTW8uJ1ZAgR+CxNTklYYw==}
+  libheif-js@1.23.7:
+    resolution: {integrity: sha512-jX25Uc3WYfIG3w3FJAMOIsW+H1mbnjcTA9S0E+a272o4WKQNgUBXMhWpPFijvwzHU2D0nKVuNx0zJY4qYk0dwg==}
     engines: {node: '>=8.0.0'}
 
   lie@3.3.0:
@@ -6315,7 +6315,7 @@ snapshots:
 
   layout-base@2.0.1: {}
 
-  libheif-js@1.23.5: {}
+  libheif-js@1.23.7: {}
 
   lie@3.3.0:
     dependencies:
