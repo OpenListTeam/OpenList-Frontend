@@ -36,8 +36,8 @@ importers:
         specifier: ^1.3.9
         version: 1.3.9(solid-js@1.9.21)
       '@solid-primitives/storage':
-        specifier: ^1.3.11
-        version: 1.3.11(solid-js@1.9.21)
+        specifier: ^5.0.2
+        version: 5.0.2(@solidjs/web@2.0.6(solid-js@1.9.21))(solid-js@1.9.21)
       '@solidjs/router':
         specifier: ^0.9.1
         version: 0.9.1(solid-js@1.9.21)
@@ -1510,18 +1510,18 @@ packages:
     peerDependencies:
       solid-js: ^1.6.12
 
-  '@solid-primitives/storage@1.3.11':
-    resolution: {integrity: sha512-PpQWR3TaTxHIJFbI9ZssYTM4Aa67g1vJIgps4TPhcXzHqqomrPAIveFC2FG7SDQoi9YQia8FVBjigELziJpfIg==}
+  '@solid-primitives/storage@5.0.2':
+    resolution: {integrity: sha512-0HIfvCWuKTCb+qhzepRvXKXNCfXA8QmZdhivBnTV88dZw2sooNnJA2of8yFVtNTZY7ThEOMVccsje7q/9yZgJw==}
     peerDependencies:
-      solid-js: ^1.6.12
+      '@solidjs/web': ^2.0.0
+      '@tauri-apps/plugin-store': '*'
+      solid-js: ^2.0.0
+    peerDependenciesMeta:
+      '@tauri-apps/plugin-store':
+        optional: true
 
   '@solid-primitives/transition-group@1.1.1':
     resolution: {integrity: sha512-yf8mheMunnAkPSH2WNlemdSR2mrBar0Hw2FenZCqr10iKrI4sUiERIOR4nnFNnUK73BVwAA/xeYbiOk6s36fvw==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/utils@6.3.1':
-    resolution: {integrity: sha512-4/Z59nnwu4MPR//zWZmZm2yftx24jMqQ8CSd/JobL26TPfbn4Ph8GKNVJfGJWShg1QB98qObJSskqizbTvcLLA==}
     peerDependencies:
       solid-js: ^1.6.12
 
@@ -1535,10 +1535,22 @@ packages:
     peerDependencies:
       solid-js: ^1.6.12
 
+  '@solid-primitives/utils@7.1.1':
+    resolution: {integrity: sha512-cgLCc6VG+FR7C+wKeVv3/+z5iGDysFvXlxOr2N44L9hlh/S10C9FfPDEk4vAHnb/cHkM1Av6iZcd0jh5a367fw==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
   '@solidjs/router@0.9.1':
     resolution: {integrity: sha512-kRY75piOQsyoH75E/RP6lr7uVGFCjeeCCCJx7Z2D1Vc6+I1yFQjLCvE+6agXGwqDoWi6vbETP1g7gmp/L1mNLg==}
     peerDependencies:
       solid-js: ^1.8.4
+
+  '@solidjs/web@2.0.6':
+    resolution: {integrity: sha512-UqhMQIU38ErYq4hGEVnGNzXCkr0I3uOJ4lSEtg2nnd4U9Zi7KkBoxrSZi38AZ1SlZSEKzrbCNcNqAF9BkeDPYQ==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      solid-js: ^2.0.6
 
   '@stitches/core@1.2.8':
     resolution: {integrity: sha512-Gfkvwk9o9kE9r9XNBmJRfV8zONvXThnm1tcuojL04Uy5uRyqg93DC83lDebl0rocZCfKSjUv+fWYtMQmEDJldg==}
@@ -3242,9 +3254,19 @@ packages:
     peerDependencies:
       seroval: ^1.0
 
+  seroval-plugins@1.9.1:
+    resolution: {integrity: sha512-tu5L02e0+ebhJpw7ODw10mUvGiRiAJxswfW8qqNEyCA+FjXGOutG48e3sp/kkMY9Fs9xrBVs+JI94SNstRTpDw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      seroval: ^1.8.0
+
   seroval@1.6.12:
     resolution: {integrity: sha512-CqbIVfk/7GL3ITwZI55lcPbpQbjHZ2DD5cUj4iH7E9YsCfHNJV1mx7yNp86Z84w5IpmkZZS/2s5vPOWmVWSdQg==}
     engines: {node: '>=10'}
+
+  seroval@1.9.5:
+    resolution: {integrity: sha512-oNr6ehlrUNc3AaxwYEiqWxolMnAXj4GZmQ6IlNrgfUmkMzJ6Bg2+RWcIPIfldhpYVOwkI61TJBujemAPfMsc7A==}
+    engines: {node: '>=20'}
 
   set-blocking@2.0.0:
     resolution: {integrity: sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw==}
@@ -5096,16 +5118,13 @@ snapshots:
       '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
       solid-js: 1.9.21
 
-  '@solid-primitives/storage@1.3.11(solid-js@1.9.21)':
+  '@solid-primitives/storage@5.0.2(@solidjs/web@2.0.6(solid-js@1.9.21))(solid-js@1.9.21)':
     dependencies:
-      '@solid-primitives/utils': 6.3.1(solid-js@1.9.21)
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.6(solid-js@1.9.21))(solid-js@1.9.21)
+      '@solidjs/web': 2.0.6(solid-js@1.9.21)
       solid-js: 1.9.21
 
   '@solid-primitives/transition-group@1.1.1(solid-js@1.9.21)':
-    dependencies:
-      solid-js: 1.9.21
-
-  '@solid-primitives/utils@6.3.1(solid-js@1.9.21)':
     dependencies:
       solid-js: 1.9.21
 
@@ -5117,8 +5136,20 @@ snapshots:
     dependencies:
       solid-js: 1.9.21
 
+  '@solid-primitives/utils@7.1.1(@solidjs/web@2.0.6(solid-js@1.9.21))(solid-js@1.9.21)':
+    dependencies:
+      '@solidjs/web': 2.0.6(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   '@solidjs/router@0.9.1(solid-js@1.9.21)':
     dependencies:
+      solid-js: 1.9.21
+
+  '@solidjs/web@2.0.6(solid-js@1.9.21)':
+    dependencies:
+      csstype: 3.2.3
+      seroval: 1.9.5
+      seroval-plugins: 1.9.1(seroval@1.9.5)
       solid-js: 1.9.21
 
   '@stitches/core@1.2.8': {}
@@ -7098,7 +7129,13 @@ snapshots:
     dependencies:
       seroval: 1.6.12
 
+  seroval-plugins@1.9.1(seroval@1.9.5):
+    dependencies:
+      seroval: 1.9.5
+
   seroval@1.6.12: {}
+
+  seroval@1.9.5: {}
 
   set-blocking@2.0.0: {}
 
