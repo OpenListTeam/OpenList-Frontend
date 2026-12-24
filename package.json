@@ -49,7 +49,7 @@
     "@types/streamsaver": "^2.0.5",
     "@vitejs/plugin-legacy": "^8.2.7",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
+    "lint-staged": "^17.7.1",
     "mermaid": "^12.4.1",
     "prettier": "3.10.3",
     "rehype-stringify": "^10.0.1",
