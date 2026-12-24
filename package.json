@@ -87,7 +87,7 @@
     "crypto-js": "^4.2.0",
     "docx-preview": "^0.4.1",
     "handlebars": "^4.7.10",
-    "hash-wasm": "^4.12.0",
+    "hash-wasm": "^4.13.0",
     "highlight.js": "^11.13.0",
     "hls.js": "^1.7.5",
     "ini": "^7.0.0",
