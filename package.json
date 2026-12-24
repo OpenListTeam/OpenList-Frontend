@@ -89,7 +89,7 @@
     "handlebars": "^4.7.10",
     "hash-wasm": "^4.12.0",
     "highlight.js": "^11.13.0",
-    "hls.js": "^1.7.4",
+    "hls.js": "^1.7.5",
     "ini": "^7.0.0",
     "katex": "^0.19.1",
     "libheif-js": "^1.23.5",
