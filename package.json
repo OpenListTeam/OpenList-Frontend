@@ -82,7 +82,7 @@
     "asciinema-player": "^3.19.0",
     "axios": "^1.22.0",
     "bencode": "^4.0.1",
-    "chardet": "^2.2.0",
+    "chardet": "^2.2.2",
     "clsx": "^2.1.1",
     "crypto-js": "^4.2.0",
     "docx-preview": "^0.4.1",
