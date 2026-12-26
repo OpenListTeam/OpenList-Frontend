@@ -42,6 +42,7 @@ parse_args() {
             --no-compress) COMPRESS_FLAG="false"; shift ;;
             --enforce-tag) ENFORCE_TAG="true"; shift ;;
             --skip-i18n) SKIP_I18N="true"; shift ;;
+            --app-store) APP_STORE_FLAG="true"; shift ;;
             -h|--help) display_help; exit 0 ;;
             *) log_error "Unknown option: $1"; display_help; exit 1 ;;
         esac
@@ -59,6 +60,7 @@ display_help() {
     echo "  --no-compress Skip compression"
     echo "  --enforce-tag Force git tag requirement for both dev and release builds"
     echo "  --skip-i18n   Skip i18n build step"
+    echo "  --app-store   Also build an App Store-safe archive without installer previews"
     echo ""
     echo "Environment variables:"
     echo "  OPENLIST_FRONTEND_BUILD_MODE=dev|release (default: dev)"
@@ -71,6 +73,7 @@ display_help() {
 set_defaults() {
     BUILD_TYPE=${BUILD_TYPE:-${OPENLIST_FRONTEND_BUILD_MODE:-dev}}
     COMPRESS_FLAG=${COMPRESS_FLAG:-${OPENLIST_FRONTEND_BUILD_COMPRESS:-false}}
+    APP_STORE_FLAG=${APP_STORE_FLAG:-false}
     ENFORCE_TAG=${ENFORCE_TAG:-${OPENLIST_FRONTEND_BUILD_ENFORCE_TAG:-false}}
     SKIP_I18N=${SKIP_I18N:-${OPENLIST_FRONTEND_BUILD_SKIP_I18N:-false}}
 }
@@ -207,6 +210,25 @@ handle_compression() {
         tar -czvf "i18n.tar.gz" --exclude=en -C src/lang .
         mv "${archive_name}.tar.gz" dist/
         mv "i18n.tar.gz" dist/
+        if [[ "$APP_STORE_FLAG" == "true" ]]; then
+            APP_STORE_DIST_DIR="dist-app-store"
+            APP_STORE_ARCHIVE="openlist-frontend-mobile-${version_tag}.tar.gz"
+            rm -f "$APP_STORE_ARCHIVE"
+            VITE_API_URL=/ pnpm build --mode app-store --outDir "$APP_STORE_DIST_DIR"
+            cp dist/VERSION "$APP_STORE_DIST_DIR/VERSION"
+            if grep -R -a -l -F -- 'itms-services' "$APP_STORE_DIST_DIR"; then
+                log_error "App Store build contains the itms-services URL scheme."
+                exit 1
+            else
+                grep_status=$?
+                if [[ "$grep_status" -ne 1 ]]; then
+                    log_error "Failed to verify the App Store build for installer URLs."
+                    exit "$grep_status"
+                fi
+            fi
+            tar -czvf "$APP_STORE_ARCHIVE" -C "$APP_STORE_DIST_DIR" .
+            log_success "App Store archive created: $APP_STORE_ARCHIVE"
+        fi
         log_success "Compressed archive created: dist/${archive_name}.tar.gz dist/i18n.tar.gz"
     fi
 }

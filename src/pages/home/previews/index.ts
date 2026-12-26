@@ -108,18 +108,23 @@ const previews: Preview[] = [
     component: lazy(() => import("./audio")),
     prior: true,
   },
-  {
-    key: "ipa",
-    exts: ["ipa", "tipa"],
-    component: lazy(() => import("./ipa")),
-    prior: true,
-  },
-  {
-    key: "plist",
-    exts: ["plist"],
-    component: lazy(() => import("./plist")),
-    prior: true,
-  },
+  ...(import.meta.env.MODE !== "app-store"
+    ? [
+        {
+          key: "ipa",
+          exts: ["ipa", "tipa"],
+          component: lazy(() => import("./ipa")),
+          prior: true,
+        },
+        {
+          key: "plist",
+          exts: ["plist"],
+          component: lazy(() => import("./plist")),
+          prior: true,
+        },
+      ]
+    : []),
+
   {
     key: "pdf",
     exts: ["pdf"],

@@ -46,7 +46,7 @@ jobs:
       - name: Build Pre-release
         run: |
           chmod +x build.sh
-          ./build.sh --dev --compress
+          ./build.sh --dev --compress --app-store
         env:
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
@@ -72,7 +72,8 @@ jobs:
             --draft=${{ github.event_name == 'workflow_dispatch' && github.event.inputs.draft || false }} \
             ${{ steps.version.outputs.tag_name }} \
             dist/openlist-frontend-dist-v*-*.tar.gz \
-            dist/i18n.tar.gz
+            dist/i18n.tar.gz \
+            openlist-frontend-mobile-v*-*.tar.gz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
