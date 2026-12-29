@@ -60,6 +60,7 @@
     "start_load_success": "Start loading",
     "load_all": "Reload All",
     "filter_by_driver": "Filter by driver",
-    "table_layout": "Table layout"
+    "table_layout": "Table layout",
+    "grid_layout": "Grid layout"
   }
 }

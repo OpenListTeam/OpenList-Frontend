@@ -3,6 +3,7 @@ import {
   Button,
   Grid,
   HStack,
+  IconButton,
   Select,
   SelectContent,
   SelectIcon,
@@ -19,9 +20,10 @@ import {
   Thead,
   Tr,
   VStack,
-  Switch as HopeSwitch,
 } from "@hope-ui/solid"
 import { createMemo, createSignal, For, Match, Show, Switch } from "solid-js"
+import { BsGridFill } from "solid-icons/bs"
+import { FaSolidListUl } from "solid-icons/fa"
 import { useFetch, useManageTitle, useRouter, useT } from "~/hooks"
 import { handleResp, notify, r } from "~/utils"
 import { EmptyResp, PageResp, Resp, Storage } from "~/types"
@@ -66,6 +68,7 @@ const Storages = () => {
     "storages-layout",
     "grid" as "grid" | "table",
   )
+  const nextLayout = () => (layout() === "grid" ? "table" : "grid")
   return (
     <VStack spacing="$3" alignItems="start" w="$full">
       <HStack
@@ -128,16 +131,14 @@ const Storages = () => {
             </SelectContent>
           </Select>
         </Show>
-        <HopeSwitch
-          checked={layout() === "table"}
-          onChange={(e: Event) => {
-            setLayout(
-              (e.currentTarget as HTMLInputElement).checked ? "table" : "grid",
-            )
-          }}
-        >
-          {t("storages.other.table_layout")}
-        </HopeSwitch>
+        <IconButton
+          flexShrink={0}
+          colorScheme="neutral"
+          aria-label={t(`storages.other.${nextLayout()}_layout`)}
+          title={t(`storages.other.${nextLayout()}_layout`)}
+          icon={layout() === "grid" ? <BsGridFill /> : <FaSolidListUl />}
+          onClick={() => setLayout(nextLayout())}
+        />
       </HStack>
       <Switch>
         <Match when={layout() === "grid"}>
