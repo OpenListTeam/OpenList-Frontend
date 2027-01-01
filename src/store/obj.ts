@@ -87,6 +87,32 @@ export const ObjStore = {
 
 export type OrderBy = "name" | "size" | "modified"
 
+export interface SortState {
+  orderBy: OrderBy
+  reverse: boolean
+}
+
+const SORT_KEY_PREFIX = "dir_sort_"
+
+export function saveSortState(dir: string, state: SortState) {
+  try {
+    localStorage.setItem(`${SORT_KEY_PREFIX}${dir}`, JSON.stringify(state))
+  } catch (err) {
+    console.warn("failed to save sort config:", err)
+  }
+}
+
+export function loadSortState(dir: string): SortState | null {
+  try {
+    const item = localStorage.getItem(`${SORT_KEY_PREFIX}${dir}`)
+    if (!item) return null
+    return JSON.parse(item) as SortState
+  } catch (err) {
+    console.warn("failed to read sort config:", err)
+    return null
+  }
+}
+
 export const sortObjs = (orderBy: OrderBy, reverse?: boolean) => {
   log("sort:", orderBy, reverse)
   setObjStore(
