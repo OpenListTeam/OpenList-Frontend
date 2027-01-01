@@ -83,7 +83,9 @@ const UploadFile = (props: UploadFileProps & { onRetry?: () => void }) => {
         <ProgressIndicator color={getMainColor()} rounded="$md" />
         {/* <ProgressLabel /> */}
       </Progress>
-      <Text color="$danger10">{props.msg}</Text>
+      <Text color="$danger10" css={{ overflowWrap: "anywhere" }}>
+        {props.msg}
+      </Text>
     </VStack>
   )
 }
