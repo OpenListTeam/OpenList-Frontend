@@ -74,6 +74,13 @@ export const externalPlayers: ExternalPlayer[] = [
     platforms: ["MacOS", "iOS"],
   },
   {
+    id: "movento",
+    icon: "movento",
+    name: "Movento",
+    scheme: "movento://x-callback-url/play?url=$edurl",
+    platforms: ["MacOS", "iOS"],
+  },
+  {
     id: "nplayer",
     icon: "nplayer",
     name: "nPlayer",

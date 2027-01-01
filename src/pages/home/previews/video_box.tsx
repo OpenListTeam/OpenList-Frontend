@@ -82,6 +82,12 @@ export const players: {
     platforms: ["MacOS", "iOS"],
   },
   {
+    icon: "movento",
+    name: "Movento",
+    scheme: "movento://x-callback-url/play?url=$edurl",
+    platforms: ["MacOS", "iOS"],
+  },
+  {
     icon: "fileball",
     name: "Fileball",
     scheme: "filebox://play?url=$durl",
