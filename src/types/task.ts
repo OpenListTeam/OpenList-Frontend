@@ -13,3 +13,8 @@ export interface TaskInfo {
   file_size?: number
   error: string
 }
+
+export interface TaskPathResult {
+  matched: number
+  processed: number
+}
